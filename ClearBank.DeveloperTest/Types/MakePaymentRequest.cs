@@ -11,7 +11,7 @@ namespace ClearBank.DeveloperTest.Types
         [Required(ErrorMessage = "Please provide a Debtor Account Number")]
         public string DebtorAccountNumber { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please provide a payment amount")]
         [Range(0.01, double.MaxValue, ErrorMessage = "Amount must be greater than zero")]
         public decimal Amount { get; set; }
 

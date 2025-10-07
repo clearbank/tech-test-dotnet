@@ -3,7 +3,6 @@ using ClearBank.DeveloperTest.Services;
 using ClearBank.DeveloperTest.Types;
 using Microsoft.Extensions.Logging;
 using Moq;
-using System.Collections.Generic;
 using Xunit;
 
 namespace ClearBank.DeveloperTest.Tests
@@ -12,12 +11,12 @@ namespace ClearBank.DeveloperTest.Tests
     {
         private readonly Mock<IAccountDataStore> _accountDataStoreMock;
 
-        private readonly Mock<ILogger> _loggerMock = new Mock<ILogger>();
+        private readonly Mock<ILogger<PaymentService>> _loggerMock;
 
         public PaymentServiceTests()
         {
             _accountDataStoreMock = new Mock<IAccountDataStore>();
-            _loggerMock = new Mock<ILogger>();
+            _loggerMock = new Mock<ILogger<PaymentService>>();
         }
 
         //Define special condition accounts to be used in tests

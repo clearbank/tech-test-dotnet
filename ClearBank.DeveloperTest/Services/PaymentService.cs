@@ -9,7 +9,7 @@ namespace ClearBank.DeveloperTest.Services
         private readonly IAccountDataStore _accountDataStore;
         private readonly ILogger _logger;
         
-        public PaymentService(IAccountDataStore accountDataStore, ILogger logger)
+        public PaymentService(IAccountDataStore accountDataStore, ILogger<PaymentService> logger)
         {
             _accountDataStore = accountDataStore;
             _logger = logger;
