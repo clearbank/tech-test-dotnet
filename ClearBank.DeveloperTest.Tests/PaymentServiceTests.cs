@@ -1,6 +1,7 @@
 ﻿using ClearBank.DeveloperTest.Data;
 using ClearBank.DeveloperTest.Services;
 using ClearBank.DeveloperTest.Types;
+using Microsoft.Extensions.Logging;
 using Moq;
 using System.Collections.Generic;
 using Xunit;
@@ -11,9 +12,12 @@ namespace ClearBank.DeveloperTest.Tests
     {
         private readonly Mock<IAccountDataStore> _accountDataStoreMock;
 
+        private readonly Mock<ILogger> _loggerMock = new Mock<ILogger>();
+
         public PaymentServiceTests()
         {
             _accountDataStoreMock = new Mock<IAccountDataStore>();
+            _loggerMock = new Mock<ILogger>();
         }
 
         //Define special condition accounts to be used in tests
@@ -45,7 +49,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakePayment_ShouldReturnFalse_WhenAccountIsNull()
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
             var request = new MakePaymentRequest
             {
                 DebtorAccountNumber = "12345678",
@@ -63,7 +67,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakeBacsPayment_ShouldReturnFalse_WhenAccountBacsPaymentSchemeIsDisallowed()
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
             var request = new MakePaymentRequest
             {
                 DebtorAccountNumber = "12345678",
@@ -81,7 +85,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakeFasterPaymentsPayment_ShouldReturnFalse_WhenAccountHasZeroBalance()
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
             var request = new MakePaymentRequest
             {
                 DebtorAccountNumber = "12345678",
@@ -99,7 +103,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakeChapsPayment_ShouldReturnFalse_WhenAccountAccountStatusIsDisabled()
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
             var request = new MakePaymentRequest
             {
                 DebtorAccountNumber = "12345678",
@@ -123,7 +127,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakePayment_ShouldReturnTrue_WhenAccountIsActive_AndHasCorrectPaymentScheme(PaymentScheme paymentScheme, AllowedPaymentSchemes allowedPaymentSchemes)
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
             
             var account = new Account
             {
@@ -154,7 +158,7 @@ namespace ClearBank.DeveloperTest.Tests
         public void MakePayment_ShouldReturnFalse_WhenAccountIsActive_AndHasIncorrectPaymentScheme(PaymentScheme paymentScheme, AllowedPaymentSchemes allowedPaymentSchemes)
         {
             // Arrange
-            var paymentService = new PaymentService(_accountDataStoreMock.Object);
+            var paymentService = new PaymentService(_accountDataStoreMock.Object, _loggerMock.Object);
 
             var account = new Account
             {
