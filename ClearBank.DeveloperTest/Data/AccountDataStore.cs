@@ -2,8 +2,13 @@
 
 namespace ClearBank.DeveloperTest.Data
 {
-    public class AccountDataStore
+    public class AccountDataStore : IAccountDataStore
     {
+        public AccountDataStore()
+        {
+            // I'd add here the database context, or the account service provided its an external service
+        }
+
         public Account GetAccount(string accountNumber)
         {
             // Access database to retrieve account, code removed for brevity 
