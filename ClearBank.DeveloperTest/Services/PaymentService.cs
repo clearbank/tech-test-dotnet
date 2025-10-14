@@ -10,29 +10,33 @@ namespace ClearBank.DeveloperTest.Services
     {
         private readonly IAccountRepositoryFactory _repositoryFactory;
 
+        private static readonly MakePaymentResult Valid = new() { Success = true };
+        private static readonly MakePaymentResult NotValid = new() { Success = false };
+
         public PaymentService(IAccountRepositoryFactory repositoryFactory)
         {
             _repositoryFactory = repositoryFactory;
         }
 
         public MakePaymentResult MakePayment(MakePaymentRequest request)
-        {
-            var result = new MakePaymentResult();
-
+        { 
             var repository = _repositoryFactory.Create();
             var account = repository.GetAccount(request.DebtorAccountNumber);
 
-            var validator = GetValidator(request.PaymentScheme);
-            result.Success = validator.Validate(account, request);
+            if (account == null)
+                return NotValid;
 
-            if (!result.Success)
-                return result;
+            var validator = GetValidator(request.PaymentScheme);
+            var isValid = validator.Validate(account, request);
+
+            if (!isValid)
+                return NotValid;
 
             account.Balance -= request.Amount;
 
             repository.UpdateAccount(account);
 
-            return result;
+            return Valid;
         }
 
         private IPaymentValidator GetValidator(PaymentScheme scheme)

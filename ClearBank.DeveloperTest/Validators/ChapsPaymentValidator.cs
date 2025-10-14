@@ -7,9 +7,6 @@ public class ChapsPaymentValidator : IPaymentValidator
 {
     public bool Validate(Account account, MakePaymentRequest request)
     {
-        if (account == null)
-            return false;
-
         if (!account.AllowedPaymentSchemes.HasFlag(AllowedPaymentSchemes.Chaps))
             return false;
 
